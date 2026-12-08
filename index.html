@@ -11,303 +11,256 @@
 <link rel="icon" href="assets/mehedi-hasan.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a researcher's professional site, read by colleagues, reviewers and collaborators
-   IDEA a precision instrument: brushed-aluminium casing, black display plates, one orange pointer
-   PICTURE his 12 articles marked on a long year scale, coloured by research area
-   COLOUR aluminium #e9eaec ground, black #111214 plates, orange #ff4f00 pointer; night #141517
-   TYPE Geist 700 for headings + Geist 400/500 for text
-   LAYOUT laptop: name and summary left, photo on a black plate right, black readout strip below; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececee);--soft:light-dark(#4b4f57,#a3a7ae);--plate:#111214;--plate-ink:#ececee;--plate-soft:#a3a7ae;--orange:#ff4f00;--orange-ink:light-dark(#b83800,#ff7a3d);--line:light-dark(#111214,#3a3d43);--hair:light-dark(#b9bcc2,#2c2f34);--panel:light-dark(#f6f6f7,#1d1f22);--c1:#ff4f00;--c2:light-dark(#111214,#ececee);--c3:#8b9099;--c4:light-dark(#f6f6f7,#2c2f34)}
+/* VOICE work: an academic homepage read by researchers, reviewers and collaborators
+   IDEA a faculty homepage and printed CV: sidebar identity card, single reading column, formatted citations
+   PICTURE the publication record: a per-year bar row beside a Google Scholar style metrics table
+   COLOUR white ground, near-black ink, one deep navy for links and rules; night #121417
+   TYPE Source Serif 4 for headings and text + Source Sans 3 for small labels
+   LAYOUT laptop: fixed 300px sidebar left, 760px reading column right; phone: identity row on top, then column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1b1b,#e7e7e5);--soft:light-dark(#5a5a5a,#a8abb0);--navy:light-dark(#1d3c6e,#93b4ec);--rule:light-dark(#dcdcdc,#2c3036);--tint:light-dark(#f4f6f9,#1a1d22);--a1:light-dark(#1d3c6e,#93b4ec);--a2:light-dark(#6b8bbf,#5d7db3);--a3:light-dark(#a9b9d3,#3f5374);--a4:light-dark(#d6dde8,#2b3442)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Serif 4",Georgia,"Times New Roman",serif;overflow-x:clip}
 img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4vw,44px);margin-bottom:24px}
-h3{font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:600}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0}
+h2{font-size:27px;padding-bottom:8px;border-bottom:1px solid var(--rule);margin:52px 0 18px}
+h3{font-size:19px;margin:22px 0 6px}
 p{margin:0 0 14px}
-.wrap{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
-.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-.nav b{font-weight:700;margin-right:auto;font-size:18px;letter-spacing:-.02em}
-.nav b::before{content:"";display:inline-block;width:10px;height:10px;background:var(--orange);margin-right:10px;vertical-align:1px}
-.nav a{text-decoration:none;font-weight:500;font-size:15px}
-.nav a:hover{color:var(--orange-ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-.hero-text{padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(44px,6.4vw,80px);margin-bottom:14px}
-.role{font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--orange-ink);margin-bottom:18px;letter-spacing:-.01em}
-.lede{font-size:19px;max-width:36em}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);font-weight:600;text-decoration:none;font-size:16px;border-radius:2px}
-.btn.main{background:var(--orange);border-color:var(--orange);color:#111214}
-.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.photo{background:var(--plate);display:flex;align-items:flex-end;justify-content:center;padding:clamp(24px,4vw,56px) clamp(24px,4vw,56px) 0;position:relative}
-.photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--orange)}
-.photo img{width:100%;max-width:430px;aspect-ratio:1/1;object-fit:cover}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--plate);color:var(--plate-ink)}
-.figs div{padding:24px max(2.5vw,16px);border-right:1px solid #2c2f34;position:relative}
-.figs div::before{content:"";position:absolute;left:max(2.5vw,16px);top:0;width:28px;height:3px;background:var(--orange)}
-.figs div:last-child{border-right:0}
-.figs strong{display:block;font-size:clamp(36px,4.4vw,56px);font-weight:600;line-height:1;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.figs span{font-size:15px;color:var(--plate-soft)}
-.note{font-size:14px;color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.panel{border:1px solid var(--line);padding:24px;background:var(--panel);border-radius:2px}
-.panel h3{margin-bottom:10px}
-.tag{display:inline-block;font-size:14px;font-weight:600;background:var(--orange);color:#111214;padding:2px 10px;margin-bottom:12px}
-.list{margin:0;padding-left:20px}
-.list li{margin-bottom:8px}
-.list li::marker{color:var(--orange-ink)}
-.green-band{background:var(--plate);color:var(--plate-ink)}
-.green-band h2,.green-band .sub{color:var(--plate-ink)}
-.sub{font-size:19px;max-width:46em;margin-bottom:28px}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1px;background:#3a3d43;border:1px solid #3a3d43}
-.proj{padding:22px;background:#1b1c1f;color:var(--plate-ink)}
-.proj .letter{font-size:15px;font-weight:600;color:var(--orange)}
-.proj h3{margin:4px 0 8px}
-.proj p{font-size:16px;color:var(--plate-soft)}
-.repo{display:block;font-weight:600;font-size:16px;padding:8px 0;border-top:1px solid #33363b;text-decoration:none;overflow-wrap:anywhere}
-.repo span{display:block;font-weight:400;color:var(--plate-soft);font-size:15px}
-.repo:hover{color:var(--orange)}
-.proj.about{background:var(--orange);color:#111214}
-.proj.about p,.proj.about .letter{color:#111214}
-.proj.about .btn.main{background:#111214;border-color:#111214;color:#ececee}
-.chart{border:1px solid var(--line);background:var(--panel);padding:22px;margin-bottom:36px;border-radius:2px}
-.chart h3{margin-bottom:6px}
-.years{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:270px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px calc(100%/24)) bottom/100% 12px no-repeat}
-.col{display:flex;flex-direction:column-reverse;gap:6px;height:100%}
-.blk{height:calc((100% - 42px - 18px) / 4);border:1px solid var(--line);border-radius:2px}
-.yr{height:42px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:600;font-size:15px;border-top:2px solid var(--line);font-variant-numeric:tabular-nums}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px}
-.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--line);margin-right:7px;vertical-align:-2px}
-.pubs{list-style:none;margin:0;padding:0}
-.pubs li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--hair)}
-.pubs .y{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
-.pubs .t{font-weight:600}
-.pubs .v{color:var(--soft);font-size:16px}
-.pubs .dot{display:inline-block;width:11px;height:11px;border:1px solid var(--line);margin-right:8px;vertical-align:0}
-.media{background:var(--orange);color:#111214}
-.media blockquote{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.25;letter-spacing:-.02em;max-width:30em}
-.media cite{display:block;margin-top:16px;font-style:normal;font-size:16px}
-.timeline{list-style:none;margin:0;padding:0}
-.timeline li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--hair)}
-.timeline .when{font-weight:600;color:var(--orange-ink);white-space:nowrap}
-.timeline .what{font-weight:600}
-.timeline .where{color:var(--soft);font-size:16px}
-footer{background:var(--plate);color:var(--plate-ink)}
-footer h2{color:var(--plate-ink)}
-footer .links .btn{border-color:var(--plate-ink);color:var(--plate-ink)}
-footer .links .btn.main{border-color:var(--orange);color:#111214}
-footer .links .btn:hover{background:var(--plate-ink);color:#111214}
-footer small{display:block;margin-top:28px;color:var(--plate-soft);font-size:14px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1;padding-top:24px}.photo img{max-width:300px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}.figs div:nth-child(-n+2){border-bottom:1px solid #2c2f34}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav a{font-size:14px}.nav b{width:100%}.years{height:220px;gap:6px}.pubs li,.timeline li{grid-template-columns:minmax(0,1fr);gap:2px}body{font-size:16px}.lede,.sub{font-size:17px}}
+.sans{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+.page{display:grid;grid-template-columns:300px minmax(0,760px);gap:clamp(32px,5vw,72px);max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+aside{position:sticky;top:0;align-self:start;padding:48px 0 32px;max-height:100vh;overflow:auto}
+aside img{width:200px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;margin-bottom:20px}
+aside h1{font-size:30px;margin-bottom:6px}
+.title{font-size:17px;margin-bottom:4px}
+.place{font-size:16px;color:var(--soft);margin-bottom:20px}
+.ids{list-style:none;margin:0 0 22px;padding:0;font-size:16px}
+.ids li{padding:5px 0;border-top:1px solid var(--rule)}
+.ids li:last-child{border-bottom:1px solid var(--rule)}
+.toc{list-style:none;margin:0;padding:0;font-size:15px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.toc a{color:var(--soft)}
+.toc a:hover{color:var(--navy)}
+main{padding:48px 0 64px}
+main>section:first-child h2{margin-top:0}
+.bio{font-size:19px}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:7px 0}
+.news .d{color:var(--soft);font-size:15px;padding-top:3px;white-space:nowrap}
+.interests{margin:0;padding-left:22px}
+.interests li{margin-bottom:6px}
+.program{border-left:3px solid var(--navy);padding:4px 0 4px 18px;margin:16px 0}
+.program h3{margin:0 0 4px}
+.program .meta{font-size:15px;color:var(--soft);margin-bottom:6px}
+.record{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;background:var(--tint);padding:20px 22px;margin:6px 0 24px}
+.record h3{margin:0 0 12px;font-size:17px}
+.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.bar{display:flex;flex-direction:column-reverse;gap:3px;height:100%}
+.bar i{display:block;height:calc((100% - 26px - 9px) / 4)}
+.bar span{height:26px;font-size:14px;text-align:center;border-top:1px solid var(--ink);padding-top:3px;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:12px;color:var(--soft)}
+.key b{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:right;padding:6px 0 6px 12px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:600;font-size:14px;color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+.yearhead{font-size:17px;font-weight:600;margin:22px 0 4px;color:var(--soft)}
+.pub{padding:8px 0 8px 2.4em;text-indent:-2.4em;margin:0}
+.pub .n{display:inline-block;width:2.4em;text-indent:0;color:var(--soft);font-variant-numeric:tabular-nums}
+.pub .me{font-weight:600}
+.pub .area{font-size:13px;color:var(--soft);white-space:nowrap}
+.sw{margin:0;padding:0;list-style:none}
+.sw li{padding:10px 0;border-top:1px solid var(--rule)}
+.sw .proj{font-weight:600}
+.sw .repos{display:block;font-size:16px}
+.sw .basis{display:block;font-size:15px;color:var(--soft)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
+.cv{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:7px 0}
+.cv .d{color:var(--soft);font-size:15px;padding-top:3px;white-space:nowrap}
+.cv .where{color:var(--soft)}
+footer{border-top:1px solid var(--rule);margin-top:56px;padding-top:16px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;max-height:none;padding:28px 0 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 20px;align-items:start}aside img{width:120px;margin:0}aside .who{grid-column:2}aside .ids,aside .toc{grid-column:1/-1;margin-top:16px}main{padding-top:24px}}
+@media(max-width:600px){body{font-size:17px}aside{grid-template-columns:88px minmax(0,1fr)}aside img{width:88px}aside h1{font-size:25px}.record{grid-template-columns:minmax(0,1fr)}.news li,.cv li{grid-template-columns:minmax(0,1fr);gap:0}.toc{grid-template-columns:1fr 1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="page">
 
-<nav class="nav" aria-label="Sections">
-  <div class="wrap">
-    <b>Md Mehedi Hasan</b>
-    <a href="#research">Research</a>
-    <a href="#open-source">Open source</a>
-    <a href="#publications">Publications</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+<aside>
+  <img src="assets/mehedi-hasan.jpg" alt="Portrait of Md Mehedi Hasan" width="200" height="200">
+  <div class="who">
+    <h1>Md Mehedi Hasan</h1>
+    <div class="title">Information Systems Researcher</div>
+    <div class="place">Houston, Texas</div>
   </div>
-</nav>
-
-<header>
-  <div class="hero">
-    <div class="hero-text">
-      <h1>Md Mehedi Hasan</h1>
-      <div class="role">Information Systems Researcher</div>
-      <p class="lede">I build secure, privacy-preserving, and explainable AI-enabled decision-support systems for real-time risk detection in U.S. healthcare and financial information systems.</p>
-      <p class="note">Houston, Texas · M.S. Management Information Systems, Lamar University</p>
-      <div class="links">
-        <a class="btn main" href="https://scholar.google.com/citations?user=7JqXIxUAAAAJ&amp;hl=en">Google Scholar</a>
-        <a class="btn" href="https://github.com/mdmehedihasangithu">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/mhsn-usa/">LinkedIn</a>
-      </div>
-    </div>
-    <div class="photo">
-      <img src="assets/mehedi-hasan.jpg" alt="Portrait of Md Mehedi Hasan" width="430" height="430">
-    </div>
-  </div>
-  <div class="figs" aria-label="Research record">
-    <div><strong>12</strong><span>peer-reviewed journal articles</span></div>
-    <div><strong>7</strong><span>as first or sole author</span></div>
-    <div><strong>290</strong><span>citations on Google Scholar</span></div>
-    <div><strong>7</strong><span>h-index</span></div>
-  </div>
-  <div class="band" style="padding-block:10px 0"><div class="wrap"><p class="note">Citation figures from Google Scholar as of December 7, 2026.</p></div></div>
-</header>
+  <ul class="ids sans">
+    <li><a href="https://scholar.google.com/citations?user=7JqXIxUAAAAJ&amp;hl=en">Google Scholar</a></li>
+    <li><a href="https://github.com/mdmehedihasangithu">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mhsn-usa/">LinkedIn</a></li>
+  </ul>
+  <ul class="toc sans" aria-label="Sections">
+    <li><a href="#about">About</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#software">Software</a></li>
+    <li><a href="#cv">Education</a></li>
+  </ul>
+</aside>
 
 <main>
-<section class="band" id="research">
-  <div class="wrap">
-    <h2>Making AI safe to rely on where errors are costly</h2>
-    <div class="two">
-      <div>
-        <p>Hospitals, payment networks and lenders now make thousands of automated decisions a minute. My research asks what it takes for those systems to be trusted: models that catch fraud and risk in real time, protect the privacy of the people in the data, explain their decisions to the analysts who review them, and stay reliable as conditions change.</p>
-        <p>Since 2021 I have published twelve peer-reviewed articles on secure health-data systems, real-time fraud detection in U.S. digital payments, AI-enabled credit-risk forecasting for small businesses, and privacy and ethics in health information management.</p>
-        <h3 style="margin:22px 0 10px">Research interests</h3>
-        <ul class="list">
-          <li>Secure, privacy-preserving, and explainable AI decision support for U.S. healthcare and financial information systems</li>
-          <li>Real-time fraud detection and credit-risk monitoring in digital payment and small-business lending systems</li>
-          <li>Health-data security, interoperability, and privacy and ethical data governance</li>
-          <li>Auditable, robust machine learning: false-alarm behavior, model drift, latency, and explainability to human reviewers</li>
-        </ul>
-      </div>
-      <div style="display:grid;gap:18px;align-content:start">
-        <div class="panel">
-          <span class="tag">Started December 2026</span>
-          <h3>Secure, explainable machine learning for fraud detection and credit-risk monitoring</h3>
-          <p style="margin:10px 0 0">Real-time scoring of payment transactions within a latency budget, drift monitoring, and credit-risk models whose decisions come with plain-language reasons an analyst can review and audit for fairness.</p>
-        </div>
-        <div class="panel">
-          <span class="tag">Started December 2026</span>
-          <h3>Privacy-preserving, interoperable decision support for U.S. health information systems</h3>
-          <p style="margin:10px 0 0">Detecting inappropriate access to health records, checking the integrity of data exchanged in HL7 FHIR format, federated learning across hospitals, and measuring re-identification risk before data is shared.</p>
-        </div>
-      </div>
-    </div>
+<section id="about">
+  <h2>About</h2>
+  <p class="bio">Md Mehedi Hasan is an information systems researcher whose work focuses on secure, privacy-preserving, and explainable AI-enabled decision-support systems for real-time risk detection in U.S. healthcare and financial information systems.</p>
+  <p>He is the author of twelve peer-reviewed journal articles, seven as first or sole author, on secure health-data information systems, real-time fraud detection in U.S. digital payments, AI-enabled credit-risk forecasting for small businesses, and privacy and ethics in health information management. His current work develops open-source tools that put this research into practice. He holds an M.S. in Management Information Systems from Lamar University (2024) and a B.S. in Computer Information Systems from American International University-Bangladesh (2019).</p>
+</section>
+
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><span class="d sans">Dec 2026</span><span>Began two research programs on trustworthy AI for financial and health information systems, and released the code base for ten open-source tools on <a href="https://github.com/mdmehedihasangithu">GitHub</a>.</span></li>
+    <li><span class="d sans">Aug 2026</span><span>Interviewed by <i>The Daily Tribunal</i> on building secure and intelligent information systems for America.</span></li>
+    <li><span class="d sans">2026</span><span>New article on AI-enabled credit-risk forecasting for small businesses in the <i>American Journal of Interdisciplinary Studies</i>.</span></li>
+  </ul>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <p>Hospitals, payment networks and lenders now make thousands of automated decisions a minute. His research asks what it takes for such systems to be trusted: models that detect fraud and risk in real time, protect the privacy of the people in the data, explain their decisions to the analysts who review them, and remain reliable as conditions change.</p>
+  <h3>Interests</h3>
+  <ul class="interests">
+    <li>Secure, privacy-preserving, and explainable AI decision support for U.S. healthcare and financial information systems</li>
+    <li>Real-time fraud detection and credit-risk monitoring in digital payment and small-business lending systems</li>
+    <li>Health-data security, interoperability, and privacy and ethical data governance</li>
+    <li>Auditable, robust machine learning: false-alarm behavior, model drift, latency, and explainability to human reviewers</li>
+  </ul>
+  <h3>Current programs</h3>
+  <div class="program">
+    <h3>Secure, explainable machine learning for fraud detection and credit-risk monitoring</h3>
+    <div class="meta sans">Since December 2026 · builds on Hasan &amp; Fardous (2022) and Hasan (2026)</div>
+    <p>Real-time scoring of payment transactions within a latency budget, drift monitoring, and credit-risk models whose decisions carry plain-language reasons that an analyst can review and audit for fairness.</p>
+  </div>
+  <div class="program">
+    <h3>Privacy-preserving, interoperable decision support for U.S. health information systems</h3>
+    <div class="meta sans">Since December 2026 · builds on Hasan &amp; Pinky (2023) and Rahman, Jim &amp; Hasan (2024)</div>
+    <p>Detecting inappropriate access to electronic health records, checking the integrity of data exchanged in HL7 FHIR format, federated learning across hospitals, and estimating re-identification risk before data is shared.</p>
   </div>
 </section>
 
-<section class="band green-band" id="open-source">
-  <div class="wrap">
-    <h2>Open-source toolkit</h2>
-    <p class="sub">Ten free tools under the Apache-2.0 license, organized as five projects. Each builds on one of my published papers or on the NIST AI Risk Management Framework, and uses public or synthetic data only.</p>
-    <div class="projects" id="projects"></div>
-  </div>
-</section>
-
-<section class="band" id="publications">
-  <div class="wrap">
-    <h2>Publications</h2>
-    <div class="chart">
-      <h3>Twelve articles since 2021, with health and financial systems at the core</h3>
-      <p class="note" style="margin:0">Each block is one peer-reviewed journal article, placed by year and coloured by research area.</p>
-      <div class="years" id="years" role="img" aria-label="Articles per year: 2021 one, 2022 one, 2023 three, 2024 four, 2025 two, 2026 one"></div>
-      <div class="legend" id="legend"></div>
-    </div>
-    <ol class="pubs" id="pubs" reversed></ol>
-  </div>
-</section>
-
-<section class="band media" id="media">
-  <div class="wrap">
-    <blockquote>“Building secure and intelligent information systems for America: An interview with data scientist Md Mehedi Hasan.”</blockquote>
-    <cite>Ali, I. (2026, August 28). <i>The Daily Tribunal</i> (Dhaka), Vol. 12, Issue 224, p. 5.</cite>
-  </div>
-</section>
-
-<section class="band" id="experience">
-  <div class="wrap two">
+<section id="publications">
+  <h2>Publications</h2>
+  <div class="record">
     <div>
-      <h2>Experience</h2>
-      <ul class="timeline">
-        <li><span class="when">2021 – present</span><span><span class="what">Independent Researcher, Information Systems &amp; Applied AI</span><br><span class="where">Research on secure, AI-enabled information systems for healthcare and financial decision-making; 12 peer-reviewed articles, 7 as first or sole author.</span></span></li>
-        <li><span class="when">Dec 2025 – present</span><span><span class="what">Assistant Manager, Business Information Systems</span><br><span class="where">Shantaher Food Inc., Houston, TX. Operations, supplier data verification, real-time business data analysis, IT infrastructure.</span></span></li>
-        <li><span class="when">Jan – Nov 2025</span><span><span class="what">Assistant Manager</span><br><span class="where">Baytown Travel Plaza, Baytown, TX. Retail operations and data analysis, IT support and troubleshooting.</span></span></li>
-        <li><span class="when">2018 – 2022</span><span><span class="what">Assistant Manager</span><br><span class="where">Sagar Wholesale Clothing, Dhaka, Bangladesh. Inventory, sales, CRM, payroll and reporting.</span></span></li>
-      </ul>
+      <h3>Peer-reviewed articles by year</h3>
+      <div class="bars" id="bars" role="img" aria-label="Articles per year: 2021 one, 2022 one, 2023 three, 2024 four, 2025 two, 2026 one"></div>
+      <div class="key sans" id="key"></div>
     </div>
     <div>
-      <h2>Education</h2>
-      <ul class="timeline">
-        <li><span class="when">Oct 2024</span><span><span class="what">M.S. Management Information Systems</span><br><span class="where">Lamar University, Beaumont, Texas</span></span></li>
-        <li><span class="when">Sep 2019</span><span><span class="what">B.S. Computer Information Systems</span><br><span class="where">American International University-Bangladesh, Dhaka</span></span></li>
-      </ul>
-      <h3 style="margin:30px 0 10px">Skills</h3>
-      <ul class="list">
-        <li>Python, SQL; predictive modeling, anomaly detection, classification, deep learning (CNN, RNN)</li>
-        <li>Systematic review (PRISMA) and meta-analysis</li>
-        <li>Data governance and security: access-control analysis, data-integrity verification, audit trails</li>
-        <li>Tableau, Power BI, SAP ERP</li>
-      </ul>
+      <h3>Citation metrics</h3>
+      <table class="sans">
+        <thead><tr><th>Google Scholar</th><th>All</th></tr></thead>
+        <tbody>
+          <tr><td>Citations</td><td>290</td></tr>
+          <tr><td>h-index</td><td>7</td></tr>
+          <tr><td>i10-index</td><td>7</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:8px">As of December 7, 2026. <a href="https://scholar.google.com/citations?user=7JqXIxUAAAAJ&amp;hl=en">Current profile</a></p>
     </div>
   </div>
+  <p class="small">Journal articles, most recent first. His name is in bold.</p>
+  <div id="pubs"></div>
+</section>
+
+<section id="software">
+  <h2>Software</h2>
+  <p>Ten open-source research tools, released under the Apache-2.0 license and organized as five projects. Each tool builds on a published paper or on the NIST AI Risk Management Framework, and uses only public or synthetic data. All are in active development: the code structure, interfaces and tests are public, and each v0.1 release will add methods, results and a citable DOI.</p>
+  <ul class="sw" id="sw"></ul>
+</section>
+
+<section id="media">
+  <h2>Media</h2>
+  <p>Ali, I. (2026, August 28). Building secure and intelligent information systems for America: An interview with data scientist Md Mehedi Hasan. <i>The Daily Tribunal</i> (Dhaka), Vol. 12, Issue 224, p. 5.</p>
+</section>
+
+<section id="cv">
+  <h2>Education</h2>
+  <ul class="cv">
+    <li><span class="d sans">2024</span><span>M.S., Management Information Systems<br><span class="where">Lamar University, Beaumont, Texas</span></span></li>
+    <li><span class="d sans">2019</span><span>B.S., Computer Information Systems<br><span class="where">American International University-Bangladesh, Dhaka</span></span></li>
+  </ul>
+  <h2>Experience</h2>
+  <ul class="cv">
+    <li><span class="d sans">2021 – present</span><span>Independent Researcher, Information Systems and Applied Artificial Intelligence</span></li>
+    <li><span class="d sans">2025 – present</span><span>Assistant Manager, Business Information Systems<br><span class="where">Shantaher Food Inc. (from Dec 2025) and Baytown Travel Plaza (Jan–Nov 2025), Texas</span></span></li>
+    <li><span class="d sans">2018 – 2022</span><span>Assistant Manager<br><span class="where">Sagar Wholesale Clothing, Dhaka, Bangladesh</span></span></li>
+  </ul>
+  <h2>Contact</h2>
+  <p>He welcomes collaboration with researchers, hospitals, lenders and payment teams on trustworthy AI for health and financial information systems. Contact him through <a href="https://www.linkedin.com/in/mhsn-usa/">LinkedIn</a>, or open an issue on any of the <a href="https://github.com/mdmehedihasangithu">GitHub repositories</a>.</p>
+  <footer class="sans">© 2026 Md Mehedi Hasan</footer>
 </section>
 </main>
-
-<footer class="band" id="contact">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p style="max-width:40em">I welcome collaboration with researchers, hospitals, lenders and payment teams on trustworthy AI for health and financial information systems, and issues or contributions on any of the open-source tools.</p>
-    <div class="links">
-      <a class="btn main" href="https://www.linkedin.com/in/mhsn-usa/">Message on LinkedIn</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=7JqXIxUAAAAJ&amp;hl=en">Google Scholar</a>
-      <a class="btn" href="https://github.com/mdmehedihasangithu">GitHub</a>
-    </div>
-    <small>© 2026 Md Mehedi Hasan · Houston, Texas</small>
-  </div>
-</footer>
+</div>
 
 <script>
 {
-  const GH = "https://github.com/mdmehedihasangithu/";
-  const projects = [
-    {l:"A", t:"Real-time payment fraud detection", p:"Builds on Hasan & Fardous (2022).", r:[["fraud-stream-detector","Scores transactions as they arrive, within a latency budget"],["fraud-drift-monitor","Detects when a fraud model stops being reliable"]]},
-    {l:"B", t:"Explainable small-business credit risk", p:"Builds on Hasan (2026).", r:[["credit-risk-xai","Default prediction with plain-language reason codes"],["credit-fairness-audit","Subgroup fairness and stability audits, model cards"]]},
-    {l:"C", t:"Health-data access and integrity monitoring", p:"Builds on Hasan & Pinky (2023).", r:[["ehr-access-anomaly","Flags inappropriate access to health records"],["fhir-integrity-validator","Data-quality checks for HL7 FHIR exchanges"]]},
-    {l:"D", t:"Privacy-preserving health analytics", p:"Builds on Rahman, Jim & Hasan (2024).", r:[["fedlearn-health","Federated, differentially private clinical models"],["deid-risk-scorer","HIPAA identifier scan and re-identification risk"]]},
-    {l:"E", t:"Trustworthy-AI audit toolkit", p:"Shared by all projects; builds on the NIST AI RMF.", r:[["decision-audit-trail","Tamper-evident log of automated decisions"],["ai-rmf-report","Evaluation reports by AI RMF function"]]}
-  ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById("projects").innerHTML = projects.map(p =>
-    `<div class="proj"><div class="letter">Project ${p.l}</div><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>` +
-    p.r.map(([n,d]) => `<a class="repo" href="${GH}${n}">${n}<span>${esc(d)}</span></a>`).join("") + `</div>`
-  ).join("") +
-    `<div class="proj about"><div class="letter">Status</div><h3>In active development</h3><p>The structure, interfaces and tests of all ten tools are public. Each v0.1 release adds the methods, results and a citable DOI.</p><a class="btn main" href="${GH}">All repositories on GitHub</a></div>`;
-
   const areas = {
-    h:{n:"Health information systems", c:"var(--c1)"},
-    f:{n:"Financial information systems", c:"var(--c2)"},
-    s:{n:"Supply chains and risk", c:"var(--c3)"},
-    o:{n:"Other applied AI", c:"var(--c4)"}
+    h:{n:"Health information systems", c:"var(--a1)"},
+    f:{n:"Financial information systems", c:"var(--a2)"},
+    s:{n:"Supply chains and risk", c:"var(--a3)"},
+    o:{n:"Other applied AI", c:"var(--a4)"}
   };
+  const order = ["h","f","s","o"];
   const pubs = [
-    {y:2026, a:"f", au:"Hasan, M. M.", t:"AI-enabled financial information systems for credit risk forecasting to support small business growth", v:"American Journal of Interdisciplinary Studies, 7(01), 270–314."},
-    {y:2025, a:"s", au:"Hasan, M. M.", t:"Information system-based predictive analytics to reduce supply chain disruptions and inflation in the United States", v:"Pacific Journal of Advanced Engineering Innovations, 2(2)."},
-    {y:2025, a:"o", au:"Hasan, M. M.", t:"AI-supported agricultural information systems for national yield forecasting and food price stabilization in the United States: A mixed-methods investigation", v:"International Journal of Scientific Interdisciplinary Research, 6(1), 536–575."},
-    {y:2024, a:"h", au:"Rahman, M. A., Jim, M. M. I., & Hasan, M. M.", t:"Addressing privacy and ethical considerations in health information management systems (IMS)", v:"International Journal of Health and Medical, 1(2), 1–13."},
-    {y:2024, a:"s", au:"Sudipto, R., & Hasan, M.", t:"Data-driven supply chain resilience modeling through stochastic simulation and sustainable resource allocation analytics", v:"American Journal of Advanced Technology and Engineering Solutions, 4(02), 01–32."},
-    {y:2024, a:"o", au:"Hasan, M. M., & Pinky, K. N.", t:"Advanced computing and AI-driven national information systems for predictive disaster risk management and economic loss mitigation", v:"American Journal of Scholarly Research and Innovation, 3(02), 296–336."},
-    {y:2024, a:"o", au:"Hasan, M. M.", t:"Regional analysis of extreme weather events using deep learning", v:"AIM International Journal, 1, 17."},
-    {y:2023, a:"h", au:"Hasan, M. M., & Pinky, K. N.", t:"A systematic review of secure health data information systems for pandemic preparedness and economic continuity in the United States", v:"Review of Applied Science and Technology, 2(01), 227–258."},
-    {y:2023, a:"s", au:"Ruzel, M. A., & Hasan, M. M.", t:"Digital technologies and IoT: Reshaping financial risk and investment in global supply chains", v:"Journal of Sustainable Development and Policy, 2(04), 297–345."},
-    {y:2023, a:"o", au:"Shawn, M. A. A., Asha, N. B., Hasan, M. M., Rahman, M. S., & Tusar, T.", t:"Transforming CRM with deep neural networks: Unlocking advanced segmentation, retention, and revenue growth", v:"Journal of Information Systems Engineering and Management, 8(4)."},
-    {y:2022, a:"f", au:"Hasan, M. M., & Fardous, M.", t:"Advanced computing-enabled secure financial information systems for real-time fraud detection in US digital payments: A quantitative analysis", v:"American Journal of Advanced Technology and Engineering Solutions, 2(02), 97–133."},
-    {y:2021, a:"h", au:"Fardous, M., & Hasan, M. M.", t:"Machine learning accuracy in healthcare risk prediction: Algorithms, datasets, and effect sizes: A meta-analysis", v:"American Journal of Data Science and Analytics, 2(10), 01–39."}
+    {y:2026, a:"f", au:"Hasan, M. M.", t:"AI-enabled financial information systems for credit risk forecasting to support small business growth.", j:"American Journal of Interdisciplinary Studies", v:"7", i:"01", p:"270–314"},
+    {y:2025, a:"s", au:"Hasan, M. M.", t:"Information system-based predictive analytics to reduce supply chain disruptions and inflation in the United States.", j:"Pacific Journal of Advanced Engineering Innovations", v:"2", i:"2", p:""},
+    {y:2025, a:"o", au:"Hasan, M. M.", t:"AI-supported agricultural information systems for national yield forecasting and food price stabilization in the United States: A mixed-methods investigation.", j:"International Journal of Scientific Interdisciplinary Research", v:"6", i:"1", p:"536–575"},
+    {y:2024, a:"h", au:"Rahman, M. A., Jim, M. M. I., & Hasan, M. M.", t:"Addressing privacy and ethical considerations in health information management systems (IMS).", j:"International Journal of Health and Medical", v:"1", i:"2", p:"1–13"},
+    {y:2024, a:"s", au:"Sudipto, R., & Hasan, M.", t:"Data-driven supply chain resilience modeling through stochastic simulation and sustainable resource allocation analytics.", j:"American Journal of Advanced Technology and Engineering Solutions", v:"4", i:"02", p:"01–32"},
+    {y:2024, a:"o", au:"Hasan, M. M., & Pinky, K. N.", t:"Advanced computing and AI-driven national information systems for predictive disaster risk management and economic loss mitigation.", j:"American Journal of Scholarly Research and Innovation", v:"3", i:"02", p:"296–336"},
+    {y:2024, a:"o", au:"Hasan, M. M.", t:"Regional analysis of extreme weather events using deep learning.", j:"AIM International Journal", v:"1", i:"", p:"17"},
+    {y:2023, a:"h", au:"Hasan, M. M., & Pinky, K. N.", t:"A systematic review of secure health data information systems for pandemic preparedness and economic continuity in the United States.", j:"Review of Applied Science and Technology", v:"2", i:"01", p:"227–258"},
+    {y:2023, a:"s", au:"Ruzel, M. A., & Hasan, M. M.", t:"Digital technologies and IoT: Reshaping financial risk and investment in global supply chains.", j:"Journal of Sustainable Development and Policy", v:"2", i:"04", p:"297–345"},
+    {y:2023, a:"o", au:"Shawn, M. A. A., Asha, N. B., Hasan, M. M., Rahman, M. S., & Tusar, T.", t:"Transforming CRM with deep neural networks: Unlocking advanced segmentation, retention, and revenue growth.", j:"Journal of Information Systems Engineering and Management", v:"8", i:"4", p:""},
+    {y:2022, a:"f", au:"Hasan, M. M., & Fardous, M.", t:"Advanced computing-enabled secure financial information systems for real-time fraud detection in US digital payments: A quantitative analysis.", j:"American Journal of Advanced Technology and Engineering Solutions", v:"2", i:"02", p:"97–133"},
+    {y:2021, a:"h", au:"Fardous, M., & Hasan, M. M.", t:"Machine learning accuracy in healthcare risk prediction: Algorithms, datasets, and effect sizes: A meta-analysis.", j:"American Journal of Data Science and Analytics", v:"2", i:"10", p:"01–39"}
   ];
 
   const years = [2021,2022,2023,2024,2025,2026];
-  const order = ["h","f","s","o"];
-  document.getElementById("years").innerHTML = years.map(y => {
+  document.getElementById("bars").innerHTML = years.map(y => {
     const items = pubs.filter(p => p.y === y).sort((a,b) => order.indexOf(a.a) - order.indexOf(b.a));
-    const blocks = items.map(p => {
-      const dark = p.a === "f" || p.a === "h";
-      return `<div class="blk" title="${esc(p.t)}" style="background:${areas[p.a].c};color:${dark ? "var(--bg)" : "#0b0b0b"}"></div>`;
-    }).join("");
-    return `<div class="col"><div class="yr">${y}</div>${blocks}</div>`;
+    return `<div class="bar"><span class="sans">${y}</span>${items.map(p => `<i title="${esc(p.t)}" style="background:${areas[p.a].c}"></i>`).join("")}</div>`;
   }).join("");
-  document.getElementById("legend").innerHTML = order.map(k =>
-    `<span><i style="background:${areas[k].c}"></i>${areas[k].n} (${pubs.filter(p => p.a === k).length})</span>`).join("");
+  document.getElementById("key").innerHTML = order.map(k =>
+    `<span><b style="background:${areas[k].c}"></b>${areas[k].n} (${pubs.filter(p => p.a === k).length})</span>`).join("");
 
-  const bold = s => esc(s).replace(/Hasan, M\. ?M?\.?/g, m => `<b>${m}</b>`);
-  document.getElementById("pubs").innerHTML = pubs.map(p =>
-    `<li><span class="y">${p.y}</span><span><span class="t"><span class="dot" style="background:${areas[p.a].c}"></span>${esc(p.t)}</span><br><span class="v">${bold(p.au)} <i>${esc(p.v)}</i></span></span></li>`
-  ).join("");
+  const me = s => esc(s).replace(/Hasan, M\. ?M?\.?/g, m => `<span class="me">${m}</span>`);
+  let n = pubs.length, html = "", last = null;
+  for (const p of pubs) {
+    if (p.y !== last) { html += `<div class="yearhead sans">${p.y}</div>`; last = p.y; }
+    const vol = `<i>${esc(p.v)}</i>${p.i ? `(${esc(p.i)})` : ""}${p.p ? `, ${esc(p.p)}` : ""}`;
+    html += `<p class="pub"><span class="n sans">[${n--}]</span>${me(p.au)} (${p.y}). ${esc(p.t)} <i>${esc(p.j)}</i>, ${vol}. <span class="area sans">${areas[p.a].n}</span></p>`;
+  }
+  document.getElementById("pubs").innerHTML = html;
+
+  const GH = "https://github.com/mdmehedihasangithu/";
+  const sw = [
+    ["A","Real-time payment fraud detection","Hasan & Fardous (2022)",["fraud-stream-detector","fraud-drift-monitor"]],
+    ["B","Explainable small-business credit risk","Hasan (2026)",["credit-risk-xai","credit-fairness-audit"]],
+    ["C","Health-data access and integrity monitoring","Hasan & Pinky (2023)",["ehr-access-anomaly","fhir-integrity-validator"]],
+    ["D","Privacy-preserving health analytics","Rahman, Jim & Hasan (2024)",["fedlearn-health","deid-risk-scorer"]],
+    ["E","Trustworthy-AI audit toolkit","NIST AI Risk Management Framework",["decision-audit-trail","ai-rmf-report"]]
+  ];
+  document.getElementById("sw").innerHTML = sw.map(([l,t,b,r]) =>
+    `<li><span class="proj">Project ${l}. ${esc(t)}</span><span class="repos">${r.map(x => `<a href="${GH}${x}"><code>${x}</code></a>`).join(" · ")}</span><span class="basis sans">Builds on ${esc(b)}</span></li>`).join("");
 }
 </script>
 </body>
